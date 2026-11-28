@@ -26,20 +26,20 @@ export const ContactsSection = ({ ...extraProps }) => {
                                 Томчака, д.28, литера Ц, помещ./офис 1-Н/413
                             </ContactInfoContent>
                         </ContactInfoItem>
-                        <ContactInfoItem>
+                        {/* <ContactInfoItem>
                             <ContactInfoTitle>Соц. сети и мессенджеры</ContactInfoTitle>
                             <ContactInfoContent small>
                                 <TelegramIcon />
                                 <WhatsappIcon />
                             </ContactInfoContent>
-                        </ContactInfoItem>
+                        </ContactInfoItem> */}
                     </ContactsInfoWrapper>
                     {!isLaptop && (
                         <ContactsInfoWrapper>
                             <ContactInfoItem>
                                 <ContactInfoTitle icon={'/static/icons/phone.svg'}>Телефон:</ContactInfoTitle>
                                 <ContactInfoContent>
-                                    <StyledLink href={'tel:+78124393013'}>+7 (812) 439-30-13</StyledLink>
+                                    <StyledLink href={'tel:+78126035004'}>+7 (812) 603-50-04</StyledLink>
                                 </ContactInfoContent>
                             </ContactInfoItem>
 
@@ -57,7 +57,7 @@ export const ContactsSection = ({ ...extraProps }) => {
                                 <ContactInfoItem>
                                     <ContactInfoTitle icon={'/static/icons/phone.svg'}>Телефон:</ContactInfoTitle>
                                     <ContactInfoContent>
-                                        <StyledLink href={'tel:+78124393013'}>+7 (812) 439-30-13</StyledLink>
+                                        <StyledLink href={'tel:+78126035004'}>+7 (812) 603-50-04</StyledLink>
                                     </ContactInfoContent>
                                 </ContactInfoItem>
                                 <ContactInfoItem>

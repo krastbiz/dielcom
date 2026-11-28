@@ -32,13 +32,13 @@ export const MobileMenu = ({ isOpen, onClose }) => {
                     <EmailButton as="a" href="mailto:sales@elctrade.ru">
                         sales@elctrade.ru
                     </EmailButton>
-                    <TelButton primary as="a" href="tel:+78124393013">
-                        +7 (812) 439-30-13
+                    <TelButton primary as="a" href="tel:+78126035004">
+                        +7 (812) 603-50-04
                     </TelButton>
-                    <SocialIcons>
+                    {/* <SocialIcons>
                         <TelegramIcon small />
                         <WhatsappIcon small />
-                    </SocialIcons>
+                    </SocialIcons> */}
                 </ButtonWrapper>
             </MobileMenuWrapper>
         </>

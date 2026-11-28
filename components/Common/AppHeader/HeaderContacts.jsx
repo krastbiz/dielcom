@@ -6,7 +6,7 @@ export const HeaderContacts = ({ ...extraProps }) => {
     return (
         <HeaderContactsWrapper {...extraProps}>
             <MailLink href="mailto:sales@elctrade.ru">sales@elctrade.ru</MailLink>
-            <StyledLink href="tel:+78124393013">+7 (812) 439-30-13</StyledLink>
+            <StyledLink href="tel:+78126035004">+7 (812) 603-50-04</StyledLink>
         </HeaderContactsWrapper>
     )
 }
