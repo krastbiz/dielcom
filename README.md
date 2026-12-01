@@ -1,42 +1,30 @@
-# Dielcom
+# ЭлСи-Трейд
 
-Web app for electronic components distributor
+Сайт оптового поставщика электронных компонентов и оборудования. Главная страница, каталог брендов, складские остатки и форма запроса коммерческого предложения.
 
-## About the project
+## Локальный запуск
 
-This project uses Next.JS for server-side rendering. It runs by Express server.
-Documentation can be found at https://nextjs.org/docs/getting-started.
+Требуется Node.js 26 LTS. При использовании nvm запустите `nvm use`.
 
-## Development
-
-### How to run the project locally
-
-1. Clone the repository:
-
-```
-git clone https://github.com/krastbiz/dielcom
+```sh
+npm ci
+npm run dev
 ```
 
-2. run `cd dielcom`
+Команды проверки — `npm run lint`, `npm run typecheck` и `npm run build`.
 
-3. run `npm ci` (or if there is no package-lock.json file, run `npm i`)
+## Обновление остатков
 
-4. run `npm run dev`
+1. Обновите `data/components.xlsx`. Формат заголовков и идентификаторы существующих позиций сохраняйте.
+2. Запустите `npm run warehouse:import` из корня проекта.
+3. Проверьте изменения и закоммитьте `data/components.xlsx` и `data/catalog-data.json` вместе. Остатки обновятся с очередной сборкой.
 
-### How to run the project in production mode
+## Развёртывание
 
-1. run `npm run build`
-2. run `npm run start`
+Установите Node.js 26 LTS, соберите проект через `npm ci` и `npm run build`. Команда `npm run start` запускает один процесс на `127.0.0.1:3002` за существующим Nginx. Перед применением конфигурации из `nginx/nginx.conf` выполните `nginx -t`.
 
-## Deployment
+Для отправки заявок в окружении процесса задайте `SMTP_HOST`, `SMTP_PORT`, `EMAIL_FROM` и `EMAIL_TO`. При использовании SMTP-аутентификации задайте `SMTP_USER` и `SMTP_PASSWORD`. Для SMTP с обязательным STARTTLS задайте `SMTP_REQUIRE_TLS=1`. При порте 465 используется TLS с начала соединения. Локальные настройки задавайте в `.env.local`.
 
-### How to deploy the project
+Перед развёртыванием сохраните текущее значение счётчика заявок. По умолчанию форма продолжает нумерацию из `request-counter.txt`. Для релизов в отдельных каталогах укажите абсолютный `REQUEST_COUNTER_PATH` на постоянный файл со значением последнего выданного номера. Процессу нужны права записи в каталог файла. Нумерацию ведёт один экземпляр приложения.
 
-1. copy all the content to the root, omitting `.next` and `.node_modules` folders
-2. run `npm ci`
-3. run `npm run build`
-4. run `npm run start`
-
-## Requirements
-
-In order to run this project, you need node.js 16.17.1 or higher version
+В рабочей сборке действующие Яндекс Метрика и Callibri включены. Для локальной проверки рабочей сборки задайте `SITE_ANALYTICS=0`.

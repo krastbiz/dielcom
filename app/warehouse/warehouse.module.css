@@ -1,0 +1,164 @@
+.toolbar {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.status {
+    margin: 20px 0 12px;
+    font-size: 0.9rem;
+}
+.count {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #ffffff60;
+    font-variant-numeric: tabular-nums;
+}
+.scroll {
+    overflow: auto;
+    max-height: min(660px, 72vh);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+}
+.scroll:focus-visible {
+    outline: 3px solid #1689b2;
+    outline-offset: 3px;
+}
+.stock {
+    width: 100%;
+    min-width: 720px;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.stock thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--navy);
+    color: #fff;
+    white-space: nowrap;
+}
+.stock thead th:first-child {
+    left: 0;
+    z-index: 4;
+}
+.stock thead button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+    padding: 15px 16px;
+    outline-offset: -4px;
+}
+.stock thead button:hover,
+.stock thead th[aria-sort] button {
+    background: var(--navy2);
+}
+.stock thead button span {
+    color: #94d9e8;
+}
+.stock tbody tr {
+    --stripe: #fff;
+}
+.stock tbody tr:nth-child(even) {
+    --stripe: #f7f9fc;
+}
+.stock tbody tr:focus-within,
+.stock tbody tr:hover {
+    --stripe: #edf6fa;
+}
+.stock td,
+.stock tbody th {
+    padding: 7px 16px;
+    min-height: 48px;
+    border-bottom: 1px solid var(--line);
+    background: var(--stripe);
+}
+.stock tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 150px;
+    max-width: 190px;
+    overflow-wrap: anywhere;
+    border-right: 1px solid var(--line);
+    font-size: 0.95rem;
+}
+.stock tbody td:nth-child(5) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.stock tbody tr:last-child > * {
+    border-bottom: 0;
+}
+.selection {
+    min-width: 152px;
+    padding: 0 16px;
+}
+.badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.inStock {
+    background: #e4f3ed;
+    color: #155945;
+}
+.onOrder {
+    background: #fdf2d9;
+    color: #7a5306;
+}
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    font-variant-numeric: tabular-nums;
+}
+.controls input {
+    accent-color: var(--navy);
+    width: 19px;
+    height: 19px;
+    margin: 0 4px 0 0;
+    cursor: pointer;
+}
+.controls button {
+    background: var(--pale);
+    color: var(--ink);
+    width: 30px;
+    min-height: 32px;
+    border-radius: 5px;
+}
+.controls button:hover {
+    background: var(--line);
+}
+@media (max-width: 760px) {
+    .toolbar {
+        align-items: stretch;
+    }
+    .toolbar > * {
+        flex: 1 1 100%;
+    }
+    .toolbar > div {
+        margin-top: 0;
+    }
+    .stock td,
+    .stock tbody th {
+        padding-inline: 12px;
+    }
+    .stock tbody th {
+        max-width: 145px;
+        min-width: 122px;
+    }
+}

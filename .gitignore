@@ -101,3 +101,9 @@ dist
 
 # TernJS port file
 .tern-port
+
+# Local overrides and generated Next.js TypeScript declarations
+.env.local
+.env.*.local
+next-env.d.ts
+request-counter.txt.*.tmp
